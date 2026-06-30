@@ -4,3 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+# `glow` (OpenGL) renderer is enabled alongside the default features for broad
+# hardware compatibility; the app selects it explicitly in `main`.
+eframe = { version = "0.35.0", features = ["glow"] }
+rfd = "0.17.2"

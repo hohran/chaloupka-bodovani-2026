@@ -1,4 +1,4 @@
-use crate::{character::Character, util::{read, read_num}};
+use crate::character::Character;
 
 #[derive(Debug)]
 pub struct Day {
@@ -29,7 +29,6 @@ impl Day {
             return None;
         };
         if !day_line.starts_with("Den") {
-            println!("Nezacina");
             return None
         }
         let mut day = Self { money_from_games: vec![0; groups.len()], characters_bought: vec![vec![]; groups.len()] };
@@ -56,10 +55,6 @@ pub struct Journal {
 impl Journal {
     pub fn new(group_names: Vec<String>) -> Self {
         Self { group_names, days: vec![] }
-    }
-
-    fn get_group_index(&self, name: &str) -> usize {
-        self.group_names.iter().position(|g| g == name).unwrap()
     }
 
     pub fn new_day(&mut self) {
@@ -113,10 +108,8 @@ impl Journal {
         input = lines.map(|l| format!("{l}\n")).collect();
         let mut out = Self::new(group_names.clone());
         while let Some(day) = Day::decode(&group_names, &mut input) {
-            println!("here");
             out.days.push(day);
         }
-        println!("done");
         out
     }
 }

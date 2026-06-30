@@ -63,6 +63,9 @@ impl Character {
     }
 
     pub fn get_by_key(key: char) -> Option<Self> {
+        if key == Self::Vojacek.key() {
+            return Some(Self::Vojacek);
+        }
         CHARACTERS.iter().find(|c| c.key() == key).cloned()
     }
 
